@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050812">
+<title>DUC DUY SPACE — Immersive Experience</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap');
+:root{--bg:#050812;--panel:rgba(12,20,39,.72);--line:rgba(143,190,255,.18);--cyan:#70e7ff;--muted:#9aaac6;--white:#eef6ff;--purple:#a98bff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:'Be Vietnam Pro',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse at 50% 20%,#14274a 0%,#080e1e 45%,#03050c 100%)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#d9f4ff;opacity:.7;animation:twinkle 3s infinite ease-in-out alternate}@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+button{font:inherit;cursor:pointer;color:inherit}.mono{font-family:Orbitron,sans-serif;letter-spacing:.12em}.eyebrow{font:600 10px Orbitron,sans-serif;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 48%,#152b50 0,#070d1c 38%,#02040a 78%);transition:opacity .8s,visibility .8s}
+#intro.hidden{opacity:0;visibility:hidden}.intro-core{width:min(90vw,700px);padding:30px 20px}.portal{width:160px;height:160px;margin:0 auto 34px;border:1px solid rgba(112,231,255,.7);border-radius:50%;position:relative;box-shadow:0 0 30px #49cfff55,inset 0 0 35px #49cfff33;animation:portal 8s linear infinite}.portal:before,.portal:after{content:"";position:absolute;inset:13px;border:1px solid #a98bff99;border-radius:50%;transform:rotateX(68deg) rotate(30deg)}.portal:after{inset:28px;border-color:#70e7ff99;transform:rotateY(68deg) rotate(-35deg)}@keyframes portal{to{transform:rotate(360deg)}}
+h1,h2,h3,p{margin-top:0}h1{font:700 clamp(30px,7vw,66px) Orbitron,sans-serif;letter-spacing:.05em;margin-bottom:14px}h1 span{color:var(--cyan);text-shadow:0 0 28px #70e7ff66}.intro-sub{color:#b7c7df;line-height:1.8;max-width:540px;margin:0 auto 30px}
+.primary{border:1px solid #8deaff;background:linear-gradient(110deg,#153b59,#22234f);padding:14px 22px;border-radius:999px;box-shadow:0 0 25px #57dfff22;letter-spacing:.08em;font-weight:700;transition:.25s}.primary:hover{transform:translateY(-3px);box-shadow:0 0 35px #57dfff66}
+.skip{display:block;margin:18px auto 0;border:0;background:none;color:#8c9ab4;font-size:12px}
+header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,5vw,64px);background:#060b18c9;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{font:700 13px Orbitron,sans-serif;letter-spacing:.12em}.brand b{color:var(--cyan)}nav{display:flex;gap:22px}nav a{color:#b9c8de;text-decoration:none;font-size:12px}nav a:hover{color:var(--cyan)}.sound{border:1px solid var(--line);background:#101a2e;border-radius:50%;width:38px;height:38px}
+section{padding:90px clamp(18px,6vw,90px);max-width:1440px;margin:auto}.hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;padding-top:70px}.hero h2{font:700 clamp(30px,5vw,56px) Orbitron,sans-serif;line-height:1.2;margin:18px 0}.hero h2 em{font-style:normal;color:var(--cyan)}.hero p{color:var(--muted);line-height:1.9;max-width:570px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.secondary{border:1px solid var(--line);background:#10182b99;border-radius:999px;padding:13px 19px}.ship-scene{height:390px;position:relative;display:grid;place-items:center;perspective:700px}.planet-large{width:230px;height:230px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#b9efff,#4187b8 25%,#18345e 58%,#080f22 78%);box-shadow:inset -35px -20px 50px #020713,0 0 70px #49cfff55;position:relative;animation:float 6s ease-in-out infinite}.planet-large:after{content:"";position:absolute;width:330px;height:80px;border:2px solid #9feaff77;border-radius:50%;transform:rotate(-22deg);top:78px;left:-50px;box-shadow:0 0 20px #70e7ff55}.orbit{position:absolute;width:340px;height:340px;border:1px solid #70e7ff22;border-radius:50%;animation:portal 30s linear infinite}.orbit:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#b8f4ff;top:48px;left:52px;box-shadow:0 0 18px #70e7ff}@keyframes float{50%{transform:translateY(-14px)}}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}.section-head h2{font:700 clamp(24px,4vw,38px) Orbitron,sans-serif;margin:10px 0}.section-head p{color:var(--muted);max-width:480px;line-height:1.7;font-size:13px}
+.panel{background:linear-gradient(145deg,#101b31cc,#080f20dd);border:1px solid var(--line);border-radius:24px;box-shadow:0 20px 70px #0005}
+.solar-wrap{padding:28px;overflow:hidden}.solar-system{height:410px;position:relative;display:grid;place-items:center;isolation:isolate}.sun{width:68px;height:68px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5c2,#ffb74c 45%,#c65b27);box-shadow:0 0 45px #ffb74c99,0 0 100px #ff8d3944;z-index:2}.orbit-ring{position:absolute;border:1px solid #9db7e52b;border-radius:50%;aspect-ratio:1;animation:portal linear infinite}.orbit-ring:nth-child(2){width:145px;animation-duration:18s}.orbit-ring:nth-child(3){width:220px;animation-duration:25s;animation-direction:reverse}.orbit-ring:nth-child(4){width:300px;animation-duration:34s}.orbit-ring:nth-child(5){width:385px;animation-duration:45s;animation-direction:reverse}.orbit-ring:nth-child(6){width:470px;animation-duration:58s}.planet{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:0;border-radius:50%;padding:0;box-shadow:inset -8px -5px 12px #0008,0 0 18px currentColor;transition:filter .2s,scale .2s;z-index:3}.planet:hover,.planet.active{filter:brightness(1.4);scale:1.25}.p1{width:13px;height:13px;background:#b5a7a0;color:#b5a7a0;animation:orbit1 18s linear infinite}.p2{width:18px;height:18px;background:#e9b47d;color:#e9b47d;animation:orbit2 25s linear infinite}.p3{width:21px;height:21px;background:#4a9fbd;color:#4a9fbd;animation:orbit3 34s linear infinite}.p4{width:17px;height:17px;background:#d36c54;color:#d36c54;animation:orbit4 45s linear infinite}.p5{width:34px;height:34px;background:#d6ad7b;color:#d6ad7b;animation:orbit5 58s linear infinite}.p6{width:30px;height:30px;background:#c9b48e;color:#c9b48e;animation:orbit6 68s linear infinite}
+@keyframes orbit1{from{transform:rotate(0) translateX(72px) rotate(0)}to{transform:rotate(360deg) translateX(72px) rotate(-360deg)}}@keyframes orbit2{from{transform:rotate(0) translateX(110px)}to{transform:rotate(360deg) translateX(110px)}}@keyframes orbit3{from{transform:rotate(0) translateX(150px)}to{transform:rotate(360deg) translateX(150px)}}@keyframes orbit4{from{transform:rotate(0) translateX(192px)}to{transform:rotate(360deg) translateX(192px)}}@keyframes orbit5{from{transform:rotate(0) translateX(235px)}to{transform:rotate(360deg) translateX(235px)}}@keyframes orbit6{from{transform:rotate(0) translateX(235px)}to{transform:rotate(360deg) translateX(235px)}}
+.planet-info{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}.planet-detail{padding:24px}.planet-detail h3{font:600 19px Orbitron,sans-serif}.planet-detail p{color:var(--muted);line-height:1.8;font-size:13px}.planet-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.planet-choice{padding:13px;border:1px solid var(--line);background:#0b1426;border-radius:14px;text-align:left;font-size:12px}.planet-choice.active{border-color:var(--cyan);background:#12283b}.planet-choice small{display:block;color:var(--muted);margin-top:5px}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.world-card{padding:22px;min-height:205px;position:relative;overflow:hidden;transition:.25s}.world-card:hover{transform:translateY(-5px);border-color:#70e7ff66}.world-card .orb{width:62px;height:62px;border-radius:50%;margin-bottom:20px;box-shadow:inset -12px -8px 15px #0008,0 0 30px currentColor}.world-card h3{font:600 14px Orbitron,sans-serif}.world-card p{font-size:12px;color:var(--muted);line-height:1.7}.world-card .num{position:absolute;right:18px;top:16px;font:12px Orbitron;color:#63748e}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:20px}.lab-card{padding:26px}.lab-card h3{font:600 17px Orbitron,sans-serif}.lab-card p{color:var(--muted);font-size:13px;line-height:1.8}.timeline{display:flex;gap:8px;margin:22px 0}.timeline span{height:5px;flex:1;border-radius:9px;background:#23314a}.timeline span.on{background:var(--cyan);box-shadow:0 0 12px #70e7ff}.meter{height:8px;background:#1a2941;border-radius:9px;overflow:hidden;margin:18px 0}.meter i{display:block;width:0;height:100%;background:linear-gradient(90deg,#6b91ff,#70e7ff);transition:width .5s}
+footer{text-align:center;padding:55px 20px 70px;color:#8493ad;border-top:1px solid var(--line);font-size:12px}footer strong{font:600 14px Orbitron;color:var(--cyan)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#12243b;border:1px solid #70e7ff66;padding:12px 18px;border-radius:999px;font-size:12px;transition:.3s;z-index:30}#toast.show{opacity:1;transform:translate(-50%,0)}
+#modal{position:fixed;inset:0;background:#02040bdc;backdrop-filter:blur(12px);z-index:25;display:none;place-items:center;padding:20px}#modal.show{display:grid}.modalbox{max-width:540px;width:100%;padding:28px}.modalbox h2{font:600 22px Orbitron}.modalbox p{color:var(--muted);line-height:1.8}.close{float:right;border:1px solid var(--line);background:#0e1930;border-radius:50%;width:34px;height:34px}
+@media(max-width:800px){nav{display:none}.hero{grid-template-columns:1fr;padding-top:55px;min-height:auto}.ship-scene{height:300px;order:-1}.planet-large{width:170px;height:170px}.planet-large:after{width:250px;left:-40px;top:55px}.orbit{width:260px;height:260px}.grid6{grid-template-columns:repeat(2,1fr)}.planet-info,.lab{grid-template-columns:1fr}.planet-list{grid-template-columns:repeat(2,1fr)}section{padding-top:65px;padding-bottom:65px}.solar-system{transform:scale(.78);margin:-35px -55px;height:340px}.section-head{display:block}}
+@media(max-width:430px){.grid6{grid-template-columns:1fr 1fr;gap:9px}.world-card{padding:15px;min-height:190px}.world-card .orb{width:48px;height:48px}.world-card h3{font-size:11px}.solar-wrap{padding:12px}.solar-system{transform:scale(.68);margin:-55px -85px;height:300px}.planet-list{grid-template-columns:1fr 1fr}.hero h2{font-size:31px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="intro">
+ <div class="intro-core">
+  <div class="portal"></div>
+  <div class="eyebrow">Incoming transmission · DD-001</div>
+  <h1>DUC DUY <span>SPACE</span></h1>
+  <p class="intro-sub">Một tín hiệu vừa được phát đi từ rìa vũ trụ.<br>Hãy bước vào hành trình khám phá tri thức, sáng tạo và những khả năng chưa được khai phá.</p>
+  <button class="primary mono" onclick="enterSpace()">ENTER THE UNIVERSE ↗</button>
+  <button class="skip" onclick="enterSpace()">Bỏ qua phần mở đầu</button>
+ </div>
+</div>
+<header>
+ <div class="brand">✦ DUC DUY <b>SPACE</b></div>
+ <nav><a href="#mission">NHIỆM VỤ</a><a href="#worlds">SÁU THẾ GIỚI</a><a href="#lab">TRẠM ĐIỀU KHIỂN</a></nav>
+ <button class="sound" id="soundBtn" title="Bật/tắt âm báo" onclick="toggleSound()">♪</button>
+</header>
+<main>
+<section class="hero" id="mission">
+ <div>
+  <div class="eyebrow">Personal learning universe / 2027</div>
+  <h2>KHÁM PHÁ<br><em>VŨ TRỤ</em><br>TRI THỨC.</h2>
+  <p>Chào mừng bạn đến với trạm vũ trụ của Hoàng Đức Duy. Sáu chặng học tập, sáu thế giới trải nghiệm — nơi công nghệ trở thành công cụ, còn tư duy sáng tạo là động cơ đưa chúng ta tiến về phía trước.</p>
+  <div class="hero-actions"><button class="primary" onclick="document.querySelector('#worlds').scrollIntoView({behavior:'smooth'})">BẮT ĐẦU KHÁM PHÁ ↓</button><button class="secondary" onclick="openModal('Hồ sơ phi hành gia','Hoàng Đức Duy · Sinh viên năm 2 ngành Khoa học quản lý, Trường ĐH Khoa học Xã hội và Nhân văn, ĐHQGHN. Sở thích: đánh cầu, chơi game và sưu tầm mô hình. Mục tiêu: phát triển kỹ năng số, đạt GPA cao và hướng tới công việc quản lý nhân sự.')">HỒ SƠ PHI HÀNH GIA</button></div>
+ </div>
+ <div class="ship-scene"><div class="orbit"></div><div class="planet-large"></div></div>
+</section>
+<section id="worlds">
+ <div class="section-head"><div><div class="eyebrow">Navigation system · 06 destinations</div><h2>HỆ MẶT TRỜI TRI THỨC</h2></div><p>Chọn một hành tinh để xem nhiệm vụ. Mỗi điểm đến đại diện cho một kỹ năng được hình thành trong hành trình học tập.</p></div>
+ <div class="panel solar-wrap">
+  <div class="solar-system">
+   <div class="sun" title="Mặt trời"></div>
+   <div class="orbit-ring"></div><div class="orbit-ring"></div><div class="orbit-ring"></div><div class="orbit-ring"></div><div class="orbit-ring"></div>
+   <button class="planet p1" style="margin-left:0;margin-top:0" onclick="selectPlanet(0)" aria-label="Sao Thủy"></button>
+   <button class="planet p2" style="margin-left:0;margin-top:0" onclick="selectPlanet(1)" aria-label="Sao Kim"></button>
+   <button class="planet p3" style="margin-left:0;margin-top:0" onclick="selectPlanet(2)" aria-label="Trái Đất"></button>
+   <button class="planet p4" style="margin-left:0;margin-top:0" onclick="selectPlanet(3)" aria-label="Sao Hỏa"></button>
+   <button class="planet p5" style="margin-left:0;margin-top:0" onclick="selectPlanet(4)" aria-label="Sao Mộc"></button>
+   <button class="planet p6" style="margin-left:0;margin-top:0" onclick="selectPlanet(5)" aria-label="Sao Thổ"></button>
+  </div>
+  <div class="planet-info">
+   <div class="panel planet-detail"><div class="eyebrow" id="planetNo">DESTINATION 01</div><h3 id="planetTitle">SAO THỦY · TỆP VÀ THƯ MỤC</h3><p id="planetDesc">Làm chủ cách tổ chức dữ liệu: tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp. Xây dựng cấu trúc lưu trữ học tập khoa học.</p><button class="primary" onclick="openCurrent()">MỞ HỒ SƠ NHIỆM VỤ ↗</button></div>
+   <div class="planet-list" id="planetList"></div>
+  </div>
+ </div>
+</section>
+<section>
+ <div class="section-head"><div><div class="eyebrow">The exhibition</div><h2>SÁU THẾ GIỚI · SÁU KỸ NĂNG</h2></div><p>Một hành trình học tập được kể bằng hình ảnh, ý tưởng và sản phẩm thực hành.</p></div>
+ <div class="grid6" id="worldCards"></div>
+</section>
+<section id="lab">
+ <div class="section-head"><div><div class="eyebrow">Command center</div><h2>TRẠM ĐIỀU KHIỂN</h2></div><p>Theo dõi hành trình và khám phá những mục tiêu tiếp theo.</p></div>
+ <div class="lab">
+  <div class="panel lab-card"><div class="eyebrow">Mission progress</div><h3>HÀNH TRÌNH KHÁM PHÁ</h3><p>Đánh dấu các chặng bạn đã hoàn thành để theo dõi tiến độ. Trạng thái được lưu trên thiết bị này.</p><div class="meter"><i id="progressBar"></i></div><div class="mono" id="progressText" style="font-size:13px;color:var(--cyan)">0 / 6 MISSIONS</div><div class="timeline" id="timeline"><span></span><span></span><span></span><span></span><span></span><span></span></div><button class="secondary" onclick="resetProgress()">Đặt lại tiến độ</button></div>
+  <div class="panel lab-card"><div class="eyebrow">AI companion · DUY-01</div><h3>TRỢ LÝ PHI HÀNH GIA</h3><p id="botText">Xin chào, chỉ huy! Tôi là DUY-01. Tôi có thể hướng dẫn bạn khám phá sáu hành tinh và các khu vực trong trạm.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" onclick="botReply('map')">Giới thiệu bản đồ</button><button class="secondary" onclick="botReply('skills')">Tôi học được gì?</button><button class="secondary" onclick="botReply('secret')">Có bí mật không?</button></div></div>
+ </div>
+</section>
+<section>
+ <div class="panel lab-card" style="text-align:center;padding:38px 25px">
+  <div class="eyebrow">Transmission from the captain</div>
+  <h2 class="mono" style="font-size:clamp(20px,4vw,32px);line-height:1.4">“MỘT CÂU HỎI TỐT<br><span style="color:var(--cyan)">ĐÁNG GIÁ HƠN</span><br>MỘT CÂU TRẢ LỜI NHANH.”</h2>
+  <p style="max-width:650px;margin:15px auto;color:var(--muted);line-height:1.9">Sau sáu chặng, tôi coi AI là phi công phụ: nó gợi đường, còn người cầm lái và chịu trách nhiệm là tôi.</p>
+  <div class="eyebrow">HOÀNG ĐỨC DUY · SPACE COMMANDER IN TRAINING</div>
+ </div>
+</section>
+</main>
+<footer><strong>DUC DUY SPACE PROJECT</strong><p style="margin:12px 0 0">A universe built from curiosity, learning and creativity.</p><p>© 2027 · Hoàng Đức Duy</p></footer>
+<div id="toast"></div>
+<div id="modal" onclick="if(event.target===this)closeModal()"><div class="panel modalbox"><button class="close" onclick="closeModal()">×</button><div class="eyebrow">Mission archive</div><h2 id="modalTitle">Nhiệm vụ</h2><p id="modalText"></p><button class="primary" onclick="markComplete()">ĐÁNH DẤU ĐÃ KHÁM PHÁ ✓</button></div></div>
+<script>
+const missions=[
+{name:'SAO THỦY',title:'Tệp và thư mục',short:'Tổ chức dữ liệu',color:'#b5a7a0',desc:'Tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp. Thực hành trên File Explorer và đề xuất cấu trúc lưu trữ học tập: HocTap_HoangDucDuy/ gồm GiaoTrinh, BaiTap, MinhChung và LuuTru.'},
+{name:'SAO KIM',title:'Tìm kiếm thông tin',short:'Đánh giá nguồn tin',color:'#e9b47d',desc:'Tìm và đánh giá nguồn về AI trong quản lý nhân sự. Kết hợp từ khóa AND/OR trên Google Scholar và chấm điểm theo tác giả, nơi xuất bản, phương pháp, khả năng kiểm chứng và tính cập nhật.'},
+{name:'TRÁI ĐẤT',title:'Viết prompt',short:'Giao tiếp với AI',color:'#4a9fbd',desc:'So sánh prompt cơ bản và nâng cao cho các tác vụ học tập. Bản nâng cao bổ sung vai trò, cấu trúc, ví dụ mẫu và bước tự rà soát để cải thiện chất lượng đầu ra.'},
+{name:'SAO HỎA',title:'Hợp tác trực tuyến',short:'Làm việc nhóm',color:'#d36c54',desc:'Dự án nhóm 5 người trong một tuần về AI tạo sinh và tư duy phản biện. Phối hợp phân công trên bảng tính, soạn thảo trên Google Docs, trao đổi và họp trực tuyến.'},
+{name:'SAO MỘC',title:'Sáng tạo với AI',short:'Thiết kế sản phẩm',color:'#d6ad7b',desc:'Thực hiện infographic “AI trong học tập đại học: công cụ hỗ trợ hay sự thay thế tư duy?” bằng cách kết hợp ChatGPT, Gemini, DALL·E và Canva AI, sau đó chọn lọc và chỉnh sửa.'},
+{name:'SAO THỔ',title:'AI có trách nhiệm',short:'Đạo đức số',color:'#c9b48e',desc:'Nghiên cứu chính sách và xây dựng bộ nguyên tắc cá nhân: tuân thủ giới hạn học phần, khai báo AI, kiểm chứng nguồn, không nhập dữ liệu nhạy cảm và duy trì kỹ năng cốt lõi.'}
+];
+let current=0,activeModal=-1;
+function enterSpace(){document.getElementById('intro').classList.add('hidden');toast('Tín hiệu ổn định. Chào mừng đến trạm vũ trụ!')}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+function selectPlanet(i){current=i;document.querySelectorAll('.planet-choice').forEach((e,j)=>e.classList.toggle('active',i===j));document.getElementById('planetNo').textContent='DESTINATION 0'+(i+1);document.getElementById('planetTitle').textContent=missions[i].name+' · '+missions[i].title.toUpperCase();document.getElementById('planetDesc').textContent=missions[i].desc;document.querySelectorAll('.planet').forEach((e,j)=>e.classList.toggle('active',i===j));}
+function openCurrent(){openModal('Bài '+(current+1)+' · '+missions[current].title,missions[current].desc+'\\n\\nĐây là bản demo giao diện. Hãy kết nối tài liệu gốc và ảnh minh chứng tương ứng vào hồ sơ nhiệm vụ khi triển khai chính thức.');activeModal=current}
+function openModal(t,d){document.getElementById('modalTitle').textContent=t;document.getElementById('modalText').textContent=d;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function markComplete(){if(activeModal<0)activeModal=current;let a=JSON.parse(localStorage.getItem('ddProgress')||'[]');if(!a.includes(activeModal))a.push(activeModal);localStorage.setItem('ddProgress',JSON.stringify(a));updateProgress();closeModal();toast('Đã ghi nhận chặng khám phá!')}
+function updateProgress(){let a=JSON.parse(localStorage.getItem('ddProgress')||'[]');document.getElementById('progressBar').style.width=(a.length/6*100)+'%';document.getElementById('progressText').textContent=a.length+' / 6 MISSIONS';document.querySelectorAll('#timeline span').forEach((e,i)=>e.classList.toggle('on',a.includes(i)))}
+function resetProgress(){localStorage.removeItem('ddProgress');updateProgress();toast('Đã đặt lại tiến độ.')}
+function botReply(k){let t={map:'Bản đồ có sáu điểm đến: Sao Thủy – quản lý tệp; Sao Kim – tìm kiếm và đánh giá nguồn; Trái Đất – viết prompt; Sao Hỏa – hợp tác trực tuyến; Sao Mộc – sáng tạo với AI; Sao Thổ – AI có trách nhiệm.',skills:'Bạn đã rèn luyện kỹ năng tổ chức dữ liệu, tìm kiếm và đánh giá nguồn tin, giao tiếp với AI, cộng tác trực tuyến, sáng tạo sản phẩm số và sử dụng AI có trách nhiệm.',secret:'Tín hiệu bí mật: “AI có thể gợi đường, nhưng ai là người cầm lái?” Hãy nhớ thông điệp trong nhật ký hạ cánh của bạn nhé.'};document.getElementById('botText').textContent='DUY-01: '+t[k]}
+function toggleSound(){let b=document.getElementById('soundBtn');b.textContent=b.textContent==='♪'?'♫':'♪';toast(b.textContent==='♫'?'Chế độ âm báo minh họa đã bật':'Đã tắt âm báo');}
+function makeStars(){let s=document.getElementById('stars');for(let i=0;i<95;i++){let e=document.createElement('i');e.className='star';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.animationDelay=Math.random()*3+'s';e.style.opacity=Math.random()*.7+.15;s.appendChild(e)}}
+function build(){let list=document.getElementById('planetList'),cards=document.getElementById('worldCards');missions.forEach((m,i)=>{let b=document.createElement('button');b.className='planet-choice'+(i===0?' active':'');b.innerHTML='<b>0'+(i+1)+' · '+m.name+'</b><small>'+m.title+'</small>';b.onclick=()=>selectPlanet(i);list.appendChild(b);let c=document.createElement('article');c.className='panel world-card';c.innerHTML='<span class="num">0'+(i+1)+'</span><div class="orb" style="background:radial-gradient(circle at 30% 25%,#fff,'+m.color+' 35%,#10182b 80%);color:'+m.color+'"></div><h3>'+m.name+' / '+m.title+'</h3><p>'+m.short+'. Chạm để mở hồ sơ nhiệm vụ.</p>';c.onclick=()=>{selectPlanet(i);openCurrent()};c.style.cursor='pointer';cards.appendChild(c)});}
+makeStars();build();updateProgress();
+</script>
+</body></html>
